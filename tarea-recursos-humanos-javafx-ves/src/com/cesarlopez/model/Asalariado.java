@@ -9,33 +9,23 @@ package com.cesarlopez.model;
  * @author DELL
  */
 public class Asalariado extends Empleado {
+    private double sueldoFijo;
 
-    private double sueldoFijoMensual;
-
-    public Asalariado() {
-        super();
+    public Asalariado(String id, String nombre, double sueldoFijo) {
+        super(id, nombre);
+        this.sueldoFijo = sueldoFijo;
     }
 
-    public Asalariado(double sueldoFijoMensual, String nombres, String apellidos) {
-        super(nombres, apellidos);
-        this.sueldoFijoMensual = sueldoFijoMensual;
+    public double getSueldoFijo() {
+        return sueldoFijo;
     }
 
-    public double getSueldoFijoMensual() {
-        return sueldoFijoMensual;
-    }
-
-    public void setSueldoFijoMensual(double sueldoFijoMensual) {
-        this.sueldoFijoMensual = sueldoFijoMensual;
+    public void setSueldoFijo(double sueldoFijo) {
+        this.sueldoFijo = sueldoFijo;
     }
 
     @Override
     public double calcularSueldo() {
-        return this.sueldoFijoMensual;
-    }
-
-    @Override
-    public String toString() {
-        return "Asalariado";
+        return sueldoFijo;
     }
 }

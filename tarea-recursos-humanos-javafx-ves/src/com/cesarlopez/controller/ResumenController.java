@@ -5,9 +5,7 @@
 package com.cesarlopez.controller;
 
 import com.cesarlopez.model.Empleado;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -15,45 +13,17 @@ import java.util.List;
  */
 public class ResumenController {
 
-    
-    private TextArea txtAreaEmpleados;
-    private Label lblTotalDesembolso;
+    private ArrayList<Empleado> listaEmpleados;
 
-   
-    public ResumenController(TextArea txtAreaEmpleados, Label lblTotalDesembolso) {
-        this.txtAreaEmpleados = txtAreaEmpleados;
-        this.lblTotalDesembolso = lblTotalDesembolso;
+    public ResumenController(ArrayList<Empleado> listaEmpleados) {
+        this.listaEmpleados = listaEmpleados;
     }
 
-    
-    public void mostrarReporteFinDeMes() {
-        
-        List<Empleado> lista = SceneManagerController.getListaEmpleados();
-        
-        
-        txtAreaEmpleados.clear();
-
-        if (lista.isEmpty()) {
-            txtAreaEmpleados.setText("No hay empleados registrados en este mes.");
-            lblTotalDesembolso.setText("Total a desembolsar: Q0.00");
-            return;
+    public double calcularTotalDesembolso() {
+        double total = 0.0;
+        for (Empleado emp : listaEmpleados) {
+            total += emp.calcularSueldo(); 
         }
-
-        
-        String reporte = "--- LISTA DE EMPLEADOS (NÓMINA FIN DE MES) ---\n\n";
-        
-        for (Empleado emp : lista) {
-            reporte += emp.obtenerDatos() + "\n"
-                    + "Contrato: " + emp.toString() + "\n"
-                    + "Sueldo a pagar: Q" + String.format("%.2f", emp.calcularSueldo()) + "\n"
-                    + "----------------------------------------\n";
-        }
-
-        
-        txtAreaEmpleados.setText(reporte);
-
-        
-        double totalDesembolso = SceneManagerController.calcularTotalDesembolso();
-        lblTotalDesembolso.setText("Total a desembolsar: Q" + String.format("%.2f", totalDesembolso));
+        return total;
     }
 }

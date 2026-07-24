@@ -9,23 +9,15 @@ package com.cesarlopez.model;
  * @author DELL
  */
 public class Comisionista extends Empleado {
-
-   
     private double ventasTotales;
     private double porcentajeComision;
 
-    
-    public Comisionista() {
-        super();
-    }
-
-    public Comisionista(double ventasTotales, double porcentajeComision, String nombres, String apellidos) {
-        super(nombres, apellidos);
+    public Comisionista(String id, String nombre, double ventasTotales, double porcentajeComision) {
+        super(id, nombre);
         this.ventasTotales = ventasTotales;
         this.porcentajeComision = porcentajeComision;
     }
 
-    
     public double getVentasTotales() {
         return ventasTotales;
     }
@@ -42,15 +34,9 @@ public class Comisionista extends Empleado {
         this.porcentajeComision = porcentajeComision;
     }
 
-    
     @Override
     public double calcularSueldo() {
-        return this.ventasTotales * this.porcentajeComision;
-    }
-
-    @Override
-    public String toString() {
-        return "Comisionista";
+        return ventasTotales * (porcentajeComision / 100.0);
     }
 }
 

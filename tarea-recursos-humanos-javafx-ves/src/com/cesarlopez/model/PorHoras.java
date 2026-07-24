@@ -9,16 +9,11 @@ package com.cesarlopez.model;
  * @author DELL
  */
 public class PorHoras extends Empleado {
-
     private double costoHora;
     private int horasTrabajadas;
 
-    public PorHoras() {
-        super();
-    }
-
-    public PorHoras(double costoHora, int horasTrabajadas, String nombres, String apellidos) {
-        super(nombres, apellidos);
+    public PorHoras(String id, String nombre, double costoHora, int horasTrabajadas) {
+        super(id, nombre);
         this.costoHora = costoHora;
         this.horasTrabajadas = horasTrabajadas;
     }
@@ -41,11 +36,6 @@ public class PorHoras extends Empleado {
 
     @Override
     public double calcularSueldo() {
-        return this.costoHora * this.horasTrabajadas;
-    }
-
-    @Override
-    public String toString() {
-        return "Por Horas";
+        return costoHora * horasTrabajadas;
     }
 }

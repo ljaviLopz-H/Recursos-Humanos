@@ -4,10 +4,9 @@
  */
 package com.cesarlopez.system;
 
-import com.cesarlopez.view.VistaPrincipalView;
 import javafx.application.Application;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import com.cesarlopez.controller.SceneManagerController;
 
 /**
  *
@@ -16,20 +15,15 @@ import javafx.stage.Stage;
 public class Principal extends Application {
 
     @Override
-    public void start(Stage escenarioPrincipal) {
+    public void start(Stage primaryStage) {
+        
+        SceneManagerController.setEscenarioPrincipal(primaryStage);
 
-        VistaPrincipalView root = new VistaPrincipalView();
-
-        Scene escena = new Scene(root, 500, 500);
-
-        escenarioPrincipal.setTitle("Sistema de Nómina y Recursos Humanos");
-        escenarioPrincipal.setScene(escena);
-
-        escenarioPrincipal.show();
+        
+        SceneManagerController.cargarVistaPrincipal();
     }
 
     public static void main(String[] args) {
-
         launch(args);
     }
 }

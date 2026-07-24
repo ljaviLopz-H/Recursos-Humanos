@@ -4,35 +4,31 @@
  */
 package com.cesarlopez.controller;
 
+import com.cesarlopez.view.VistaPrincipalView;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
 /**
  *
  * @author DELL
  */
-import com.cesarlopez.model.Empleado;
-import java.util.ArrayList;
-import java.util.List;
 
-/**
- *
- * @author STEPHRYS
- */
 public class SceneManagerController {
 
-    private static final List<Empleado> listaEmpleados = new ArrayList<>();
+    private static Stage escenarioPrincipal;
 
-    public static void agregarEmpleado(Empleado empleado) {
-        listaEmpleados.add(empleado);
+    public static void setEscenarioPrincipal(Stage stage) {
+        escenarioPrincipal = stage;
     }
 
-    public static List<Empleado> getListaEmpleados() {
-        return listaEmpleados;
-    }
+    public static void cargarVistaPrincipal() {
+        if (escenarioPrincipal != null) {
+            VistaPrincipalView vista = new VistaPrincipalView();
+            Scene scene = new Scene(vista, 500, 450);
 
-    public static double calcularTotalDesembolso() {
-        double total = 0;
-        for (Empleado emp : listaEmpleados) {
-            total += emp.calcularSueldo();
+            escenarioPrincipal.setTitle("Sistema de Gestión de Nómina");
+            escenarioPrincipal.setScene(scene);
+            escenarioPrincipal.show();
         }
-        return total;
     }
 }

@@ -9,37 +9,35 @@ package com.cesarlopez.model;
  * @author DELL
  */
 public abstract class Empleado {
+    private String id;
+    private String nombre;
 
-    protected String nombres;
-    protected String apellidos;
-
-    public Empleado() {
+    public Empleado(String id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
     }
 
-    public Empleado(String nombres, String apellidos) {
-        this.nombres = nombres;
-        this.apellidos = apellidos;
+    public String getId() {
+        return id;
     }
 
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+ 
     public abstract double calcularSueldo();
 
-    public String getNombres() {
-        return nombres;
-    }
-
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
-
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
-    }
-
-    public String obtenerDatos() {
-        return "Nombre Completo: " + this.nombres + " " + this.apellidos;
+    @Override
+    public String toString() {
+        return id + " - " + nombre + " | Sueldo Total: Q." + String.format("%.2f", calcularSueldo());
     }
 }
